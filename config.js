@@ -11,7 +11,7 @@ window.SIMULADOR_CONFIG = {
   docenteEmail: 'mvillenam@udr.edu.ec',
   institucion: 'Matemática Básica · Leyes de los Exponentes y Radicales',
   backendType: 'apps_script',
-  backendUrl: '',
+  backendUrl: 'https://script.google.com/macros/s/AKfycbwCOncd6MKrhwFO5ioN84V7IKhOQhYay5J9F8FgbVMzSCvE_LbIFVQMpekuieWHW3v1/exec',
   supabaseAnonKey: '',
   examQuestionCount: 10,
   examDurationMinutes: 25,
