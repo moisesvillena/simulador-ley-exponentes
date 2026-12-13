@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de Ley de los Exponentes y Radicales: teoría, práctica aleatoria paramétrica y examen final seguro anti-F12 con informe PDF en LaTeX.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Simulador de Ley de los Exponentes · Matemática Básica</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b140d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde68a' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='28'%3Ea%E2%81%BF%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        ready: () => {
+          window.__mathJaxLoaded = true;
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async onerror="window.__mathJaxFailed = true;"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ ENCABEZADO ============ -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">aⁿ</div>
+        <div class="brand-text">
+          <h1>Simulador de Ley de los Exponentes</h1>
+          <p id="headerSubtitle">Matemática Básica · Leyes de los Exponentes y Radicales</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="security-pill preview" id="securityBadge">Vista previa local</span>
+        <span class="session-pill" id="sessionId">Sesión #------</span>
+      </div>
+    </header>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="app-nav" aria-label="Secciones del simulador">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" id="tab-teoria" data-tab="teoria">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Teoría y Leyes
+        </button>
+        <button type="button" class="tab-btn" id="tab-practica" data-tab="practica">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Práctica Aleatoria
+        </button>
+        <button type="button" class="tab-btn" id="tab-examen" data-tab="examen">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          Examen Final
+        </button>
+      </div>
+      <button type="button" class="btn-table-ref no-print" id="btnOpenLawsModal">
+        Hoja de Leyes
+      </button>
+    </nav>
+
+    <main>
+      <!-- ============ MÓDULO 1: TEORÍA ============ -->
+      <section id="teoria" class="section active" aria-labelledby="headingTeoria">
+        <div class="section-head">
+          <h2 id="headingTeoria">Guía Teórica: Leyes de los Exponentes y Radicales</h2>
+          <p>Domina las propiedades de potencias enteras, exponentes negativos, fracciones, notación científica, exponentes fraccionarios y reducción de radicales.</p>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Producto, Cociente y Potencia de Potencia</h3>
+              <span class="theory-num">01</span>
+            </div>
+            <div class="formula-box">$$a^m \cdot a^n = a^{m+n}, \quad \frac{a^m}{a^n} = a^{m-n}, \quad (a^m)^n = a^{m \cdot n}$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $k^3 \cdot (k^4)^2 = k^3 \cdot k^8 = k^{11}$. En cocientes con polinomios cuida los paréntesis: $\dfrac{p^{2x}}{p^{3-x}} = p^{2x - (3-x)} = p^{3x-3}$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Exponente Cero y Exponente Uno</h3>
+              <span class="theory-num">02</span>
+            </div>
+            <div class="formula-box">$$a^0 = 1 \;\;(a \neq 0), \qquad a^1 = a$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $\left(3x^{-2} + \dfrac{7}{8}\right)^0 + (1 - x^2)^1 = 1 + (1 - x^2) = 2 - x^2$. ¡Nunca confundas $a^0$ con $0$!</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Exponentes Negativos y Fracciones</h3>
+              <span class="theory-num">03</span>
+            </div>
+            <div class="formula-box">$$a^{-n} = \frac{1}{a^n}, \qquad \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $\left(-\dfrac{1}{3}\right)^{-3} = (-3)^3 = -27$. Para decimales, pásalos a fracción primero: $(0.75)^{-3} = \left(\dfrac{3}{4}\right)^{-3} = \left(\dfrac{4}{3}\right)^3$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Paréntesis, Signos y Suma de Potencias</h3>
+              <span class="theory-num">04</span>
+            </div>
+            <div class="formula-box">$$-a^2 = -(a^2) \neq (-a)^2, \qquad \underbrace{b^n + \dots + b^n}_{b \text{ veces}} = b \cdot b^n = b^{n+1}$$</div>
+            <div class="example-box"><strong>Trampas clásicas:</strong> $-6^2 = -36$ pero $(-6)^2 = 36$. Además $3^2 + 3^2 + 3^2 = 3 \cdot 3^2 = 3^3$ (¡no $3^6$!).</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Exponentes Fraccionarios y Decimales</h3>
+              <span class="theory-num">05</span>
+            </div>
+            <div class="formula-box">$$a^{m/n} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m, \qquad a^{-1/n} = \frac{1}{\sqrt[n]{a}}$$</div>
+            <div class="example-box"><strong>Equivalencias clave:</strong> $0.5 = \frac{1}{2}$, $0.25 = \frac{1}{4}$, $0.2 = \frac{1}{5}$. Así $81^{-0.25} = 81^{-1/4} = \dfrac{1}{\sqrt[4]{81}} = \dfrac{1}{3}$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Potencia de Producto, Notación y Radicales</h3>
+              <span class="theory-num">06</span>
+            </div>
+            <div class="formula-box">$$(a \cdot b)^n = a^n b^n, \quad \sqrt{a^2 x^2} = a x \;(x > 0), \quad \sqrt[3]{-a^3} = -a$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $(5 \cdot 10^{-3})^2 = 25 \cdot 10^{-6}$, $(-3m^3)^2 = 9m^6$, y $\sqrt[3]{-8} + \sqrt[3]{-27} = -2 + (-3) = -5$.</div>
+          </article>
+        </div>
+
+        <div class="laws-summary-card">
+          <h3>Tabla Resumen Rápido de Propiedades</h3>
+          <table class="laws-table">
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Fórmula</th>
+                <th>Ejemplo resuelto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Producto de igual base</td><td>$a^m \cdot a^n = a^{m+n}$</td><td>$2^3 \cdot 2^4 = 2^7 = 128$</td></tr>
+              <tr><td>Cociente de igual base</td><td>$\dfrac{a^m}{a^n} = a^{m-n}$</td><td>$\dfrac{8^{100}}{4} = \dfrac{2^{300}}{2^2} = 2^{298} = 4^{149}$</td></tr>
+              <tr><td>Potencia de una potencia</td><td>$(a^m)^n = a^{m \cdot n}$</td><td>$(2^{-3})^{-1} = 2^3 = 8$</td></tr>
+              <tr><td>Potencia de un producto / cociente</td><td>$(ab)^n = a^n b^n$, $\;\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$</td><td>$(-3m^3)^2 = 9m^6$</td></tr>
+              <tr><td>Exponente cero</td><td>$a^0 = 1 \;\;(a \neq 0)$</td><td>$5^0 + 3^0 = 1 + 1 = 2$</td></tr>
+              <tr><td>Exponente negativo</td><td>$a^{-n} = \dfrac{1}{a^n}$, $\;\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$</td><td>$(-0.2)^{-3} = (-5)^3 = -125$</td></tr>
+              <tr><td>Exponente fraccionario</td><td>$a^{1/n} = \sqrt[n]{a}$</td><td>$8^{1/3} = 2$, $\;\left(\frac{1}{4}\right)^{-1/2} = \sqrt{4} = 2$</td></tr>
+              <tr><td>Raíz de índice impar negativa</td><td>$\sqrt[2k+1]{-b} = -\sqrt[2k+1]{b}$</td><td>$\sqrt[3]{-27} = -3$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnGoPractice">Comenzar Práctica →</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btnGoExam">Ir al Examen Final</button>
+        </div>
+      </section>
+
+      <!-- ============ MÓDULO 2: PRÁCTICA ============ -->
+      <section id="practica" class="section" aria-labelledby="headingPractica">
+        <div class="section-head">
+          <h2 id="headingPractica">Módulo de Práctica</h2>
+          <p>Resuelve ejercicios 100% aleatorios con retroalimentación paso a paso. Puedes consultar la <strong>Hoja de Leyes</strong> arriba en cualquier momento.</p>
+        </div>
+
+        <div class="filter-bar" id="practiceFilters" role="group" aria-label="Filtrar ejercicios por tema">
+          <button type="button" class="filter-chip active" data-cat="TODAS">Todos los temas</button>
+          <button type="button" class="filter-chip" data-cat="Producto y Potencia">Producto y Potencia</button>
+          <button type="button" class="filter-chip" data-cat="Cociente y Exponente Cero">Cociente y Exp. Cero</button>
+          <button type="button" class="filter-chip" data-cat="Exponentes Negativos">Exponentes Negativos</button>
+          <button type="button" class="filter-chip" data-cat="Notación y Signos">Notación y Signos</button>
+          <button type="button" class="filter-chip" data-cat="Exponentes Fraccionarios">Exp. Fraccionarios</button>
+          <button type="button" class="filter-chip" data-cat="Radicales">Radicales</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card ok">
+            <span class="metric-label">Correctas</span>
+            <span class="metric-value" id="pCorrect">0</span>
+          </div>
+          <div class="metric-card bad">
+            <span class="metric-label">Incorrectas</span>
+            <span class="metric-value" id="pIncorrect">0</span>
+          </div>
+          <div class="metric-card rem">
+            <span class="metric-label">Restantes</span>
+            <span class="metric-value" id="pRemaining">10</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="practiceProgress" style="width: 0%;"></div>
+        </div>
+
+        <div id="practiceContainer" class="exercise-card"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn btn-outline" id="btnPrevPractice" disabled>← Anterior</button>
+          <button type="button" class="btn btn-danger-soft" id="btnResetPractice">Generar nueva práctica</button>
+          <button type="button" class="btn btn-primary" id="btnNextPractice" disabled>Siguiente →</button>
+        </div>
+        <p class="keyboard-hint">Atajos de teclado: teclas A–D (o 1–4) para responder · flechas ← / → para navegar.</p>
+      </section>
+
+      <!-- ============ MÓDULO 3: EXAMEN FINAL ============ -->
+      <section id="examen" class="section" aria-labelledby="headingExamen">
+        <div class="section-head">
+          <h2 id="headingExamen">Examen Final</h2>
+          <p>Cada intento genera 10 ejercicios únicos de Ley de los Exponentes y Radicales. El servidor califica tu prueba y envía un informe PDF en LaTeX al docente.</p>
+        </div>
+
+        <div id="examStart" class="exam-intro">
+          <div id="backendSetupNotice" class="info-banner setup" style="display:none;">
+            <strong>Modo Vista Previa Local:</strong> Aún no se ha vinculado la URL de Google Apps Script en <code>config.js</code>. Cuando la conectes, las respuestas quedarán 100% ocultas ante F12, se guardarán en Google Sheets y llegará el informe PDF en LaTeX a <code>mvillenam@udr.edu.ec</code>.
+          </div>
+
+          <div class="exam-rules">
+            <div class="rule-box">
+              <strong id="ruleCount">10 preguntas</strong>
+              <span>Datos únicos por intento</span>
+            </div>
+            <div class="rule-box">
+              <strong id="ruleDuration">25 minutos</strong>
+              <span>Tiempo máximo</span>
+            </div>
+            <div class="rule-box">
+              <strong id="rulePass">60% mínima</strong>
+              <span>Nota aprobatoria</span>
+            </div>
+          </div>
+
+          <div class="student-card">
+            <h3>Datos del Estudiante</h3>
+            <p class="subtitle">Ten papel y lápiz a la mano. No salgas de esta pestaña durante la evaluación.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="studentFirstName">Nombre <span class="req">*</span></label>
+                <input type="text" id="studentFirstName" class="input-control" placeholder="Ej. María" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentLastName">Apellido <span class="req">*</span></label>
+                <input type="text" id="studentLastName" class="input-control" placeholder="Ej. Villena" autocomplete="family-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentEmail">Correo institucional <span class="opt">(opcional)</span></label>
+                <input type="email" id="studentEmail" class="input-control" placeholder="estudiante@udr.edu.ec" autocomplete="email" maxlength="100">
+              </div>
+              <div class="form-field">
+                <label for="studentCourse">Paralelo / Curso <span class="opt">(opcional)</span></label>
+                <input type="text" id="studentCourse" class="input-control" placeholder="Ej. Nivelación - Paralelo A" maxlength="40">
+              </div>
+            </div>
+
+            <div id="studentFormError" class="form-error" role="alert"></div>
+
+            <div class="info-banner mail">
+              Al finalizar, tu calificación e informe oficial en PDF (compilado con LaTeX) se enviarán automáticamente a <strong id="targetEmailDisplay">mvillenam@udr.edu.ec</strong>.
+            </div>
+          </div>
+
+          <div class="section-cta" style="margin-top: 0;">
+            <button type="button" class="btn btn-primary btn-lg" id="btnStartExam">Iniciar Examen Final →</button>
+          </div>
+        </div>
+
+        <div id="examContent" style="display:none;">
+          <div class="exam-topbar">
+            <div class="student-tag" id="examStudentBadge">Estudiante</div>
+            <div class="timer-badge" id="timer">25:00</div>
+          </div>
+
+          <div id="tabWarningBar" class="tab-warning-bar" role="status"></div>
+
+          <div class="exam-dots" id="examDots" aria-label="Navegación entre preguntas"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="examProgress" style="width: 0%;"></div>
+          </div>
+
+          <div id="examContainer" class="exercise-card"></div>
+
+          <div class="exercise-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevExam" disabled>← Anterior</button>
+            <span class="question-counter" id="examCounter">Pregunta 1 de 10</span>
+            <button type="button" class="btn btn-primary" id="btnNextExam" disabled>Siguiente →</button>
+          </div>
+        </div>
+
+        <div id="examResult" class="result-summary" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Simulador de Ley de los Exponentes y Radicales · Matemática Básica (UDR)</span>
+      <span>20 plantillas paramétricas · Informe PDF en LaTeX</span>
+    </footer>
+  </div>
+
+  <!-- ============ MODAL HOJA DE LEYES ============ -->
+  <div class="modal-backdrop" id="lawsModal" role="dialog" aria-modal="true" aria-labelledby="lawsModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="lawsModalTitle" style="margin-bottom:0;">Hoja de Referencia · Leyes de Exponentes y Radicales</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseLawsModal">Cerrar ✕</button>
+      </div>
+      <table class="laws-table">
+        <thead>
+          <tr>
+            <th>Ley / Propiedad</th>
+            <th>Regla</th>
+            <th>Atención / Equivalencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Producto igual base</td><td>$a^m \cdot a^n = a^{m+n}$</td><td>Se conserva la base y se suman exponentes</td></tr>
+          <tr><td>Cociente igual base</td><td>$\dfrac{a^m}{a^n} = a^{m-n}$</td><td>Resta con paréntesis: $a^m / a^{b-x} = a^{m-b+x}$</td></tr>
+          <tr><td>Potencia de potencia</td><td>$(a^m)^n = a^{m\cdot n}$</td><td>Se multiplican los exponentes</td></tr>
+          <tr><td>Potencia de producto</td><td>$(a\cdot b)^n = a^n b^n$</td><td>Afecta al coeficiente, su signo y la variable</td></tr>
+          <tr><td>Exponente cero y uno</td><td>$a^0 = 1 \;(a\neq 0)$, $\;a^1 = a$</td><td>Todo número no nulo elevado a $0$ vale $1$</td></tr>
+          <tr><td>Exponente negativo</td><td>$a^{-n} = \dfrac{1}{a^n}$, $\;\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n$</td><td>Invierte la fracción manteniendo el signo</td></tr>
+          <tr><td>Signos y paréntesis</td><td>$-a^2 = -(a^2)$, $\;(-a)^2 = +a^2$</td><td>Sin paréntesis el signo queda fuera</td></tr>
+          <tr><td>Exponente fraccionario</td><td>$a^{m/n} = \sqrt[n]{a^m}$, $\;a^{-1/n} = \dfrac{1}{\sqrt[n]{a}}$</td><td>$0.5 = \frac{1}{2}$, $\;0.25 = \frac{1}{4}$, $\;0.2 = \frac{1}{5}$</td></tr>
+          <tr><td>Radicales</td><td>$\sqrt{a^2 x^2} = ax \;(x>0)$, $\;\sqrt[3]{-b^3} = -b$</td><td>Raíz de índice impar conserva el signo negativo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ MODAL CONFIRMACIÓN ============ -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">Confirmar envío</h3>
+      <p id="confirmModalMessage">¿Deseas finalizar y enviar tu examen ahora?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="confirmModalCancel">Seguir revisando</button>
+        <button type="button" class="btn btn-success btn-sm" id="confirmModalOk">Confirmar y enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=1"></script>
+  <script src="exponents-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
